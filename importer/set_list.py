@@ -196,4 +196,7 @@ set_list = [
     {"id": 10343, "quantity": 1},
     {"id": 31212, "quantity": 1},
     {"id": 31376, "quantity": 1},
+    {"id": 30637, "quantity": 1},
+    {"id": 30719, "quantity": 1},
+    {"id": 911722, "quantity": 1},
 ]

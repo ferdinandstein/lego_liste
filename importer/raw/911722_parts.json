@@ -1,0 +1,675 @@
+{
+  "count": 16,
+  "next": null,
+  "previous": null,
+  "results": [
+    {
+      "id": 1092443,
+      "inv_part_id": 1092443,
+      "part": {
+        "part_num": "6636",
+        "name": "Tile 1 x 6 with Groove",
+        "part_cat_id": 19,
+        "part_url": "https://rebrickable.com/parts/6636/tile-1-x-6-with-groove/",
+        "part_img_url": "https://cdn.rebrickable.com/media/parts/elements/663626.jpg",
+        "external_ids": {
+          "BrickLink": [
+            "6636"
+          ],
+          "BrickOwl": [
+            "154034"
+          ],
+          "Brickset": [
+            "112417",
+            "63324",
+            "6636",
+            "75702"
+          ],
+          "LDraw": [
+            "6636"
+          ],
+          "LEGO": [
+            "112417",
+            "63324",
+            "6636",
+            "75702"
+          ]
+        }
+      },
+      "color": {
+        "id": 0,
+        "name": "Black",
+        "rgb": "05131D",
+        "is_trans": false
+      },
+      "set_num": "911722-1",
+      "quantity": 4,
+      "is_spare": false,
+      "element_id": "663626",
+      "num_sets": 790
+    },
+    {
+      "id": 1092446,
+      "inv_part_id": 1092446,
+      "part": {
+        "part_num": "15068",
+        "name": "Brick Curved 2 x 2 x 2/3",
+        "part_cat_id": 37,
+        "part_url": "https://rebrickable.com/parts/15068/brick-curved-2-x-2-x-23/",
+        "part_img_url": "https://cdn.rebrickable.com/media/parts/elements/6071261.jpg",
+        "external_ids": {
+          "BrickLink": [
+            "15068"
+          ],
+          "BrickOwl": [
+            "593875"
+          ],
+          "Brickset": [
+            "118553",
+            "118723",
+            "15068",
+            "78565"
+          ],
+          "LDraw": [
+            "15068"
+          ],
+          "LEGO": [
+            "118553",
+            "118723",
+            "15068",
+            "78565"
+          ]
+        }
+      },
+      "color": {
+        "id": 72,
+        "name": "Dark Bluish Gray",
+        "rgb": "6C6E68",
+        "is_trans": false
+      },
+      "set_num": "911722-1",
+      "quantity": 2,
+      "is_spare": false,
+      "element_id": "6071261",
+      "num_sets": 316
+    },
+    {
+      "id": 1092454,
+      "inv_part_id": 1092454,
+      "part": {
+        "part_num": "87580",
+        "name": "Plate Special 2 x 2 with Groove and Center Stud (Jumper)",
+        "part_cat_id": 9,
+        "part_url": "https://rebrickable.com/parts/87580/plate-special-2-x-2-with-groove-and-center-stud-jumper/",
+        "part_img_url": "https://cdn.rebrickable.com/media/parts/elements/4565393.jpg",
+        "external_ids": {
+          "BrickLink": [
+            "87580"
+          ],
+          "BrickOwl": [
+            "374469"
+          ],
+          "Brickset": [
+            "23893",
+            "87580",
+            "92569"
+          ],
+          "LDraw": [
+            "87580"
+          ],
+          "LEGO": [
+            "23893",
+            "87580",
+            "92569"
+          ]
+        }
+      },
+      "color": {
+        "id": 71,
+        "name": "Light Bluish Gray",
+        "rgb": "A0A5A9",
+        "is_trans": false
+      },
+      "set_num": "911722-1",
+      "quantity": 1,
+      "is_spare": false,
+      "element_id": "6126082",
+      "num_sets": 571
+    },
+    {
+      "id": 1092450,
+      "inv_part_id": 1092450,
+      "part": {
+        "part_num": "4740",
+        "name": "Dish 2 x 2 Inverted [Radar]",
+        "part_cat_id": 21,
+        "part_url": "https://rebrickable.com/parts/4740/dish-2-x-2-inverted-radar/",
+        "part_img_url": "https://cdn.rebrickable.com/media/parts/elements/4211512.jpg",
+        "external_ids": {
+          "BrickLink": [
+            "4740"
+          ],
+          "BrickOwl": [
+            "739988"
+          ],
+          "Brickset": [
+            "111473",
+            "112025",
+            "17964",
+            "22669",
+            "30063",
+            "35395",
+            "4740",
+            "64938",
+            "71874"
+          ],
+          "LDraw": [
+            "4740"
+          ],
+          "LEGO": [
+            "111473",
+            "112025",
+            "17964",
+            "22669",
+            "30063",
+            "35395",
+            "4740",
+            "64938",
+            "71874"
+          ]
+        }
+      },
+      "color": {
+        "id": 71,
+        "name": "Light Bluish Gray",
+        "rgb": "A0A5A9",
+        "is_trans": false
+      },
+      "set_num": "911722-1",
+      "quantity": 1,
+      "is_spare": false,
+      "element_id": "4211512",
+      "num_sets": 381
+    },
+    {
+      "id": 1092445,
+      "inv_part_id": 1092445,
+      "part": {
+        "part_num": "3710",
+        "name": "Plate 1 x 4",
+        "part_cat_id": 14,
+        "part_url": "https://rebrickable.com/parts/3710/plate-1-x-4/",
+        "part_img_url": "https://cdn.rebrickable.com/media/parts/elements/4211001.jpg",
+        "external_ids": {
+          "BrickLink": [
+            "3710"
+          ],
+          "BrickOwl": [
+            "515555"
+          ],
+          "Brickset": [
+            "3710"
+          ],
+          "LDraw": [
+            "3710"
+          ],
+          "LEGO": [
+            "3710"
+          ]
+        }
+      },
+      "color": {
+        "id": 72,
+        "name": "Dark Bluish Gray",
+        "rgb": "6C6E68",
+        "is_trans": false
+      },
+      "set_num": "911722-1",
+      "quantity": 1,
+      "is_spare": false,
+      "element_id": "4211001",
+      "num_sets": 1201
+    },
+    {
+      "id": 1092451,
+      "inv_part_id": 1092451,
+      "part": {
+        "part_num": "4740pr0009",
+        "name": "Dish 2 x 2 Inverted [Radar] with Dark Bluish Grey/Light Bluish Grey Cockpit Window Print",
+        "part_cat_id": 21,
+        "part_url": "https://rebrickable.com/parts/4740pr0009/dish-2-x-2-inverted-radar-with-dark-bluish-greylight-bluish-grey-cockpit-window-print/",
+        "part_img_url": "https://cdn.rebrickable.com/media/parts/elements/4657615.jpg",
+        "external_ids": {
+          "BrickLink": [
+            "4740pb005"
+          ],
+          "BrickOwl": [
+            "822374"
+          ],
+          "Brickset": [
+            "74577"
+          ],
+          "LDraw": [
+            "4740ps1"
+          ],
+          "LEGO": [
+            "74577"
+          ]
+        }
+      },
+      "color": {
+        "id": 47,
+        "name": "Trans-Clear",
+        "rgb": "FCFCFC",
+        "is_trans": true
+      },
+      "set_num": "911722-1",
+      "quantity": 1,
+      "is_spare": false,
+      "element_id": "4657615",
+      "num_sets": 7
+    },
+    {
+      "id": 1092453,
+      "inv_part_id": 1092453,
+      "part": {
+        "part_num": "92582",
+        "name": "Hinge Plate 2 x 2 Locking with 1 Finger on Top",
+        "part_cat_id": 18,
+        "part_url": "https://rebrickable.com/parts/92582/hinge-plate-2-x-2-locking-with-1-finger-on-top/",
+        "part_img_url": "https://cdn.rebrickable.com/media/parts/elements/4666449.jpg",
+        "external_ids": {
+          "BrickLink": [
+            "92582"
+          ],
+          "BrickOwl": [
+            "913887"
+          ],
+          "Brickset": [
+            "53968",
+            "92582"
+          ],
+          "LDraw": [
+            "92582"
+          ],
+          "LEGO": [
+            "53968",
+            "92582"
+          ]
+        }
+      },
+      "color": {
+        "id": 71,
+        "name": "Light Bluish Gray",
+        "rgb": "A0A5A9",
+        "is_trans": false
+      },
+      "set_num": "911722-1",
+      "quantity": 2,
+      "is_spare": false,
+      "element_id": "6265742",
+      "num_sets": 196
+    },
+    {
+      "id": 1092456,
+      "inv_part_id": 1092456,
+      "part": {
+        "part_num": "51739",
+        "name": "Wedge Plate 2 x 4",
+        "part_cat_id": 49,
+        "part_url": "https://rebrickable.com/parts/51739/wedge-plate-2-x-4/",
+        "part_img_url": "https://cdn.rebrickable.com/media/parts/elements/4252368.jpg",
+        "external_ids": {
+          "BrickLink": [
+            "51739"
+          ],
+          "BrickOwl": [
+            "668278"
+          ],
+          "Brickset": [
+            "51739"
+          ],
+          "LDraw": [
+            "51739"
+          ],
+          "LEGO": [
+            "51739"
+          ]
+        }
+      },
+      "color": {
+        "id": 71,
+        "name": "Light Bluish Gray",
+        "rgb": "A0A5A9",
+        "is_trans": false
+      },
+      "set_num": "911722-1",
+      "quantity": 2,
+      "is_spare": false,
+      "element_id": "4507056",
+      "num_sets": 181
+    },
+    {
+      "id": 1092447,
+      "inv_part_id": 1092447,
+      "part": {
+        "part_num": "18674",
+        "name": "Plate Special Round 2 x 2 with Center Stud (Jumper Plate)",
+        "part_cat_id": 9,
+        "part_url": "https://rebrickable.com/parts/18674/plate-special-round-2-x-2-with-center-stud-jumper-plate/",
+        "part_img_url": "https://cdn.rebrickable.com/media/parts/elements/6115080.jpg",
+        "external_ids": {
+          "BrickLink": [
+            "18674"
+          ],
+          "BrickOwl": [
+            "627945"
+          ],
+          "Brickset": [
+            "18674"
+          ],
+          "LDraw": [
+            "18674"
+          ],
+          "LEGO": [
+            "18674"
+          ]
+        }
+      },
+      "color": {
+        "id": 72,
+        "name": "Dark Bluish Gray",
+        "rgb": "6C6E68",
+        "is_trans": false
+      },
+      "set_num": "911722-1",
+      "quantity": 1,
+      "is_spare": false,
+      "element_id": "6115080",
+      "num_sets": 430
+    },
+    {
+      "id": 1092448,
+      "inv_part_id": 1092448,
+      "part": {
+        "part_num": "26601",
+        "name": "Wedge Plate 2 x 2 Cut Corner",
+        "part_cat_id": 49,
+        "part_url": "https://rebrickable.com/parts/26601/wedge-plate-2-x-2-cut-corner/",
+        "part_img_url": "https://cdn.rebrickable.com/media/parts/elements/6164073.jpg",
+        "external_ids": {
+          "BrickLink": [
+            "26601"
+          ],
+          "BrickOwl": [
+            "260479"
+          ],
+          "Brickset": [
+            "26601"
+          ],
+          "LDraw": [
+            "26601"
+          ],
+          "LEGO": [
+            "26601"
+          ]
+        }
+      },
+      "color": {
+        "id": 72,
+        "name": "Dark Bluish Gray",
+        "rgb": "6C6E68",
+        "is_trans": false
+      },
+      "set_num": "911722-1",
+      "quantity": 2,
+      "is_spare": false,
+      "element_id": "6164073",
+      "num_sets": 211
+    },
+    {
+      "id": 1092452,
+      "inv_part_id": 1092452,
+      "part": {
+        "part_num": "30540",
+        "name": "Hinge Brick 1 x 2 Locking with 2 Fingers Horizontal End, 9 Teeth",
+        "part_cat_id": 18,
+        "part_url": "https://rebrickable.com/parts/30540/hinge-brick-1-x-2-locking-with-2-fingers-horizontal-end-9-teeth/",
+        "part_img_url": "https://cdn.rebrickable.com/media/parts/elements/4211678.jpg",
+        "external_ids": {
+          "BrickLink": [
+            "30540"
+          ],
+          "BrickOwl": [
+            "838947"
+          ],
+          "Brickset": [
+            "30540",
+            "54672"
+          ],
+          "LDraw": [
+            "30540"
+          ],
+          "LEGO": [
+            "30540",
+            "54672"
+          ]
+        }
+      },
+      "color": {
+        "id": 71,
+        "name": "Light Bluish Gray",
+        "rgb": "A0A5A9",
+        "is_trans": false
+      },
+      "set_num": "911722-1",
+      "quantity": 2,
+      "is_spare": false,
+      "element_id": "6078264",
+      "num_sets": 17
+    },
+    {
+      "id": 1092442,
+      "inv_part_id": 1092442,
+      "part": {
+        "part_num": "72454",
+        "name": "Brick Sloped Inverted 45\u00b0 4 x 4 Double with 4 x 2 Recessed, 2 Holes",
+        "part_cat_id": 3,
+        "part_url": "https://rebrickable.com/parts/72454/brick-sloped-inverted-45-4-x-4-double-with-4-x-2-recessed-2-holes/",
+        "part_img_url": "https://cdn.rebrickable.com/media/parts/elements/4658977.jpg",
+        "external_ids": {
+          "BrickLink": [
+            "72454"
+          ],
+          "BrickOwl": [
+            "949596"
+          ],
+          "Brickset": [
+            "72454"
+          ],
+          "LDraw": [
+            "72454"
+          ],
+          "LEGO": [
+            "72454"
+          ]
+        }
+      },
+      "color": {
+        "id": 0,
+        "name": "Black",
+        "rgb": "05131D",
+        "is_trans": false
+      },
+      "set_num": "911722-1",
+      "quantity": 2,
+      "is_spare": false,
+      "element_id": "4658977",
+      "num_sets": 67
+    },
+    {
+      "id": 1092444,
+      "inv_part_id": 1092444,
+      "part": {
+        "part_num": "3023",
+        "name": "Plate 1 x 2",
+        "part_cat_id": 14,
+        "part_url": "https://rebrickable.com/parts/3023/plate-1-x-2/",
+        "part_img_url": "https://cdn.rebrickable.com/media/parts/elements/4211063.jpg",
+        "external_ids": {
+          "BrickLink": [
+            "3023"
+          ],
+          "BrickOwl": [
+            "44980"
+          ],
+          "Brickset": [
+            "28653",
+            "3023",
+            "6225"
+          ],
+          "LDraw": [
+            "28653",
+            "3023b"
+          ],
+          "LEGO": [
+            "28653",
+            "3023",
+            "6225"
+          ]
+        }
+      },
+      "color": {
+        "id": 72,
+        "name": "Dark Bluish Gray",
+        "rgb": "6C6E68",
+        "is_trans": false
+      },
+      "set_num": "911722-1",
+      "quantity": 1,
+      "is_spare": false,
+      "element_id": "4211063",
+      "num_sets": 1421
+    },
+    {
+      "id": 1092449,
+      "inv_part_id": 1092449,
+      "part": {
+        "part_num": "99207",
+        "name": "Bracket 1 x 2 - 2 x 2 Inverted",
+        "part_cat_id": 9,
+        "part_url": "https://rebrickable.com/parts/99207/bracket-1-x-2-2-x-2-inverted/",
+        "part_img_url": "https://cdn.rebrickable.com/media/parts/elements/4654580.jpg",
+        "external_ids": {
+          "BrickLink": [
+            "99207"
+          ],
+          "BrickOwl": [
+            "723322"
+          ],
+          "Brickset": [
+            "99207"
+          ],
+          "LDraw": [
+            "99207"
+          ],
+          "LEGO": [
+            "99207"
+          ]
+        }
+      },
+      "color": {
+        "id": 71,
+        "name": "Light Bluish Gray",
+        "rgb": "A0A5A9",
+        "is_trans": false
+      },
+      "set_num": "911722-1",
+      "quantity": 1,
+      "is_spare": false,
+      "element_id": "4654580",
+      "num_sets": 708
+    },
+    {
+      "id": 1092455,
+      "inv_part_id": 1092455,
+      "part": {
+        "part_num": "4032a",
+        "name": "Plate Round 2 x 2 with Axle Hole Type 1 (+ Opening)",
+        "part_cat_id": 21,
+        "part_url": "https://rebrickable.com/parts/4032a/plate-round-2-x-2-with-axle-hole-type-1-opening/",
+        "part_img_url": "https://cdn.rebrickable.com/media/parts/elements/4211475.jpg",
+        "external_ids": {
+          "BrickLink": [
+            "4032"
+          ],
+          "BrickOwl": [
+            "680648"
+          ],
+          "Brickset": [
+            "4032"
+          ],
+          "LDraw": [
+            "4032a"
+          ],
+          "LEGO": [
+            "4032"
+          ],
+          "Peeron": [
+            "4032"
+          ]
+        }
+      },
+      "color": {
+        "id": 71,
+        "name": "Light Bluish Gray",
+        "rgb": "A0A5A9",
+        "is_trans": false
+      },
+      "set_num": "911722-1",
+      "quantity": 1,
+      "is_spare": false,
+      "element_id": "4211475",
+      "num_sets": 668
+    },
+    {
+      "id": 1092441,
+      "inv_part_id": 1092441,
+      "part": {
+        "part_num": "4871",
+        "name": "Brick Sloped Inverted 45\u00b0 4 x 2 Double with 2 x 2 Recessed",
+        "part_cat_id": 3,
+        "part_url": "https://rebrickable.com/parts/4871/brick-sloped-inverted-45-4-x-2-double-with-2-x-2-recessed/",
+        "part_img_url": "https://cdn.rebrickable.com/media/parts/elements/4188534.jpg",
+        "external_ids": {
+          "BrickLink": [
+            "4871"
+          ],
+          "BrickOwl": [
+            "408757"
+          ],
+          "Brickset": [
+            "4871"
+          ],
+          "LDraw": [
+            "4871"
+          ],
+          "LEGO": [
+            "4871"
+          ]
+        }
+      },
+      "color": {
+        "id": 0,
+        "name": "Black",
+        "rgb": "05131D",
+        "is_trans": false
+      },
+      "set_num": "911722-1",
+      "quantity": 2,
+      "is_spare": false,
+      "element_id": "487126",
+      "num_sets": 228
+    }
+  ]
+}
