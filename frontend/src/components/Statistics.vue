@@ -37,6 +37,7 @@ const statistics = ref({
     totalDatabaseParts: 0,
     totalLegoParts: 0,
     totalParts: 0,
+    totalPrice: 0,
 });
 
 
