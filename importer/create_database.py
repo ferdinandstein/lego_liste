@@ -4,6 +4,7 @@ import json
 from file_handling import (
     create_database_info_dir,
     create_database_parts_dir,
+    get_set_id,
     get_set_info_filepath,
     get_set_parts_filepath,
     get_database_set_info_filepath,
@@ -146,7 +147,7 @@ def write_statistics():
         unique_sets += 1
         set_info = load_set_info(short_id)
         total_database_parts += set_info["num_parts"] * lego_set["quantity"]
-        price = load_set_price(short_id)
+        price = load_set_price(get_set_id(short_id))
         total_price += price * lego_set["quantity"]
     total_lego_parts = total_database_parts + nonmodel_parts
     total_parts = total_lego_parts + nonlego_parts
@@ -161,7 +162,7 @@ def write_statistics():
         "totalDatabaseParts": total_database_parts,
         "totalLegoParts": total_lego_parts,
         "totalParts": total_parts,
-        "totalPrice": total_price,
+        "totalPrice": round(total_price, 2),
     }
 
     statistics_filepath = get_database_statistics_filepath()
