@@ -13,6 +13,7 @@
                     <v-divider class="mb-3" thickness="4" />
                     <div class="mb-2">Total Database Parts: {{ statistics.totalDatabaseParts }}</div>
                     <div class="mb-2">Total Parts: {{ statistics.totalParts }}</div>
+                   <div class="mb-2">Total Price: {{ statistics.totalPrice }} EUR</div>
 
 
                     <v-btn href="https://rebrickable.com/parts/" class="cursor-wait" size="large"

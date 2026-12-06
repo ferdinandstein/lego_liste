@@ -10,6 +10,7 @@ from file_handling import (
     get_database_colors_filepath,
     get_database_part_info_filepath,
     get_database_statistics_filepath,
+    get_database_prices_filepath,
 )
 from set_list import set_list
 
@@ -83,6 +84,13 @@ def write_colors_info():
             json.dump(sorted_colors, colors_file, indent=None, separators=(",", ":"))
 
 
+def load_set_price(short_id):
+    prices_filepath = get_database_prices_filepath()
+    with open(prices_filepath, "r", encoding="utf-8") as prices_file:
+        prices_data = json.load(prices_file)
+    return prices_data.get(short_id, {}).get("price", 0.0)
+
+
 def write_parts_info():
     parts = {}
 
@@ -130,6 +138,7 @@ def write_statistics():
     # 538 = Rotfeuerfish Bluebrixx Pro 108796
     # 117 = 8938-5 Lelebrother Florist Series
     total_parts = 0
+    total_price = 0.0
 
     for lego_set in set_list:
         short_id = lego_set["id"]
@@ -137,6 +146,8 @@ def write_statistics():
         unique_sets += 1
         set_info = load_set_info(short_id)
         total_database_parts += set_info["num_parts"] * lego_set["quantity"]
+        price = load_set_price(short_id)
+        total_price += price * lego_set["quantity"]
     total_lego_parts = total_database_parts + nonmodel_parts
     total_parts = total_lego_parts + nonlego_parts
     unique_sets += 8  # HIER ÄNDERN für nicht Database Modelle
@@ -150,6 +161,7 @@ def write_statistics():
         "totalDatabaseParts": total_database_parts,
         "totalLegoParts": total_lego_parts,
         "totalParts": total_parts,
+        "totalPrice": total_price,
     }
 
     statistics_filepath = get_database_statistics_filepath()

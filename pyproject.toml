@@ -1,0 +1,21 @@
+[project]
+name = "lego-liste"
+version = "0.1.0"
+description = "Add your description here"
+readme = "README.md"
+authors = [
+    { name = "Ferdinand Stein", email = "adv.fer@hpfsc.de" }
+]
+requires-python = ">=3.15"
+dependencies = [
+    "bricklink-py>=0.1.2b0",
+    "dotenv>=0.9.9",
+    "requests>=2.34.2",
+]
+
+[project.scripts]
+lego-liste = "lego_liste:main"
+
+[build-system]
+requires = ["uv_build>=0.13.10,<0.14.0"]
+build-backend = "uv_build"

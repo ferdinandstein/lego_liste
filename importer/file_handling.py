@@ -33,6 +33,10 @@ def get_database_statistics_filepath():
     return os.path.join(get_database_dir(), f"statistics.json")
 
 
+def get_database_prices_filepath():
+    return os.path.join(get_database_dir(), f"prices.json")
+
+
 def get_database_colors_filepath():
     return os.path.join(get_database_dir(), f"colors.json")
 
