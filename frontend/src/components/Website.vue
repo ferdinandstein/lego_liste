@@ -1,9 +1,6 @@
 <template>
-  <v-container class="fill-height justify-center" max-width="700">
-    <div>
-      <div class="d-flex mb-2">
-        <SiteMenu />
-      </div>
+  <v-container fluid class="py-8">
+    <div class="w-100">
       <v-img class="mb-4" height="150" src="@/assets/logo.png" />
       <div class="mb-8 text-center">
         <div class="text-body-2 font-weight-light mb-n1">Welcome to</div>
@@ -23,7 +20,6 @@
 import Overview from "@/components/Overview.vue";
 import SearchBrick from "@/components/SearchBrick.vue";
 import SearchResultView from "@/components/SearchResultView.vue";
-import SiteMenu from "@/components/SiteMenu.vue";
 import type { Part } from "@/model/Part";
 import { useSearchResults } from "@/service/SearchService";
 

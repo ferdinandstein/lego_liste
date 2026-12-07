@@ -1,7 +1,6 @@
 <template>
-  <v-container max-width="1400" class="py-8">
+  <v-container fluid class="py-8">
     <div class="d-flex flex-wrap align-center ga-3 mb-6">
-      <v-btn href="#/" :prepend-icon="mdiArrowLeft" variant="tonal">Parts search</v-btn>
       <div class="flex-grow-1">
         <h1 class="text-h4 font-weight-bold mb-1">All my LEGO sets</h1>
         <div v-if="!isLoading && !error" class="text-body-2 text-medium-emphasis">
@@ -22,7 +21,7 @@
     </div>
 
     <v-row v-if="isLoading">
-      <v-col v-for="placeholder in 8" :key="placeholder" cols="12" sm="6" md="4" lg="3">
+      <v-col v-for="placeholder in 8" :key="placeholder" cols="12" sm="6" md="4" lg="3" xl="2">
         <v-skeleton-loader type="image, article" />
       </v-col>
     </v-row>
@@ -87,7 +86,7 @@
       </v-expansion-panels>
 
       <v-row>
-        <v-col v-for="set in filteredSets" :key="set.id" cols="12" sm="6" md="4" lg="3">
+        <v-col v-for="set in filteredSets" :key="set.id" cols="12" sm="6" md="4" lg="3" xl="2">
           <v-card variant="outlined" class="h-100 d-flex flex-column">
             <v-img :src="set.imageUrl" :alt="`${set.name} LEGO set`" height="180" cover>
               <template #error>
@@ -144,7 +143,6 @@
 import { useSets } from "@/client/DatabaseApi";
 import type { SetOverview } from "@/model/SetOverview";
 import {
-  mdiArrowLeft,
   mdiFilterRemoveOutline,
   mdiFilterVariant,
   mdiImageOffOutline,

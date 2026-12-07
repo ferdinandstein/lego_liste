@@ -1,5 +1,8 @@
 <template>
   <v-app>
+    <div class="pa-4">
+      <SiteMenu :current-page="page" />
+    </div>
     <v-main>
       <Website v-if="page === 'home'" />
       <SetsOverview v-else />
@@ -9,6 +12,7 @@
 
 <script setup lang="ts">
 import SetsOverview from "@/components/SetsOverview.vue";
+import SiteMenu from "@/components/SiteMenu.vue";
 import Website from "@/components/Website.vue";
 import { onMounted, onUnmounted, ref, watch } from "vue";
 
