@@ -30,49 +30,61 @@
     <v-alert v-else-if="error" type="error" variant="tonal">{{ error }}</v-alert>
 
     <template v-else>
-      <v-card variant="outlined" class="mb-6">
-        <v-card-title class="d-flex flex-wrap align-center ga-2">
-          <v-icon :icon="mdiFilterVariant" />
-          <span class="text-subtitle-1">Filters</span>
-          <v-spacer />
-          <v-btn size="small" variant="text" :prepend-icon="mdiFilterRemoveOutline" @click="resetFilters">
-            Reset filters
-          </v-btn>
-        </v-card-title>
-        <v-card-text>
-          <v-row>
-            <v-col cols="12" md="4">
-              <div class="d-flex justify-space-between mb-2">
-                <span class="text-subtitle-2">Pieces</span>
-                <span class="text-body-2 text-medium-emphasis">
-                  {{ formatNumber(filters.pieces[0]) }} – {{ formatNumber(filters.pieces[1]) }}
-                </span>
-              </div>
-              <v-range-slider v-model="filters.pieces" :min="0" :max="piecesMax" :step="1" hide-details />
-            </v-col>
+      <v-expansion-panels variant="accordion" class="mb-6">
+        <v-expansion-panel rounded="lg">
+          <v-expansion-panel-title class="text-subtitle-1">
+            <v-icon :icon="mdiFilterVariant" class="mr-2" />
+            Filters
+            <v-chip v-if="activeFilterCount > 0" size="x-small" color="primary" class="ml-3">
+              {{ activeFilterCount }} active
+            </v-chip>
+          </v-expansion-panel-title>
+          <v-expansion-panel-text>
+            <v-row>
+              <v-col cols="12" md="4">
+                <div class="d-flex justify-space-between mb-2">
+                  <span class="text-subtitle-2">Pieces</span>
+                  <span class="text-body-2 text-medium-emphasis">
+                    {{ formatNumber(filters.pieces[0]) }} – {{ formatNumber(filters.pieces[1]) }}
+                  </span>
+                </div>
+                <v-range-slider v-model="filters.pieces" :min="0" :max="piecesMax" :step="1" hide-details />
+              </v-col>
 
-            <v-col cols="12" md="4">
-              <div class="d-flex justify-space-between mb-2">
-                <span class="text-subtitle-2">Age</span>
-                <span class="text-body-2 text-medium-emphasis">
-                  {{ filters.age[0] }} – {{ filters.age[1] }} years
-                </span>
-              </div>
-              <v-range-slider v-model="filters.age" :min="0" :max="ageMax" :step="1" hide-details />
-            </v-col>
+              <v-col cols="12" md="4">
+                <div class="d-flex justify-space-between mb-2">
+                  <span class="text-subtitle-2">Age</span>
+                  <span class="text-body-2 text-medium-emphasis">
+                    {{ filters.age[0] }} – {{ filters.age[1] }} years
+                  </span>
+                </div>
+                <v-range-slider v-model="filters.age" :min="0" :max="ageMax" :step="1" hide-details />
+              </v-col>
 
-            <v-col cols="12" md="4">
-              <div class="d-flex justify-space-between mb-2">
-                <span class="text-subtitle-2">Price per set</span>
-                <span class="text-body-2 text-medium-emphasis">
-                  {{ formatPrice(filters.price[0]) }} – {{ formatPrice(filters.price[1]) }}
-                </span>
-              </div>
-              <v-range-slider v-model="filters.price" :min="0" :max="priceMax" :step="1" hide-details />
-            </v-col>
-          </v-row>
-        </v-card-text>
-      </v-card>
+              <v-col cols="12" md="4">
+                <div class="d-flex justify-space-between mb-2">
+                  <span class="text-subtitle-2">Price per set</span>
+                  <span class="text-body-2 text-medium-emphasis">
+                    {{ formatPrice(filters.price[0]) }} – {{ formatPrice(filters.price[1]) }}
+                  </span>
+                </div>
+                <v-range-slider v-model="filters.price" :min="0" :max="priceMax" :step="1" hide-details />
+              </v-col>
+            </v-row>
+            <div class="d-flex justify-end mt-2">
+              <v-btn
+                size="small"
+                variant="text"
+                :prepend-icon="mdiFilterRemoveOutline"
+                :disabled="activeFilterCount === 0"
+                @click="resetFilters"
+              >
+                Reset filters
+              </v-btn>
+            </div>
+          </v-expansion-panel-text>
+        </v-expansion-panel>
+      </v-expansion-panels>
 
       <v-row>
         <v-col v-for="set in filteredSets" :key="set.id" cols="12" sm="6" md="4" lg="3">
@@ -105,9 +117,16 @@
 
               <v-divider class="my-3" />
 
-              <div class="text-h6">{{ set.price > 0 ? formatPrice(set.price) : "Price unknown" }}</div>
-              <div v-if="set.quantity > 1 && set.price > 0" class="text-caption text-medium-emphasis">
-                {{ formatPrice(set.price * set.quantity) }} total
+              <div class="d-flex align-end justify-space-between ga-3">
+                <div>
+                  <div class="text-h6">{{ set.price > 0 ? formatPrice(set.price) : "Price unknown" }}</div>
+                  <div v-if="set.quantity > 1 && set.price > 0" class="text-caption text-medium-emphasis">
+                    {{ formatPrice(set.price * set.quantity) }} total
+                  </div>
+                </div>
+                <div v-if="set.price > 0" class="text-caption text-medium-emphasis text-right">
+                  {{ formatPricePerPiece(pricePerPiece(set)) }}/piece
+                </div>
               </div>
             </v-card-text>
           </v-card>
@@ -134,7 +153,16 @@ import {
 } from "@mdi/js";
 import { computed, onMounted, reactive, ref } from "vue";
 
-type SortKey = "name-asc" | "year-desc" | "year-asc" | "pieces-desc" | "pieces-asc" | "price-desc" | "price-asc";
+type SortKey =
+  | "name-asc"
+  | "year-desc"
+  | "year-asc"
+  | "pieces-desc"
+  | "pieces-asc"
+  | "price-desc"
+  | "price-asc"
+  | "price-per-piece-asc"
+  | "price-per-piece-desc";
 
 const { fetchSets } = useSets();
 
@@ -174,13 +202,33 @@ const sortOptions: { title: string; value: SortKey }[] = [
   { title: "Fewest pieces", value: "pieces-asc" },
   { title: "Highest price", value: "price-desc" },
   { title: "Lowest price", value: "price-asc" },
+  { title: "Lowest price/piece", value: "price-per-piece-asc" },
+  { title: "Highest price/piece", value: "price-per-piece-desc" },
 ];
+
+const activeFilterCount = computed(() => {
+  let count = 0;
+  if (filters.pieces[0] > 0 || filters.pieces[1] < piecesMax.value) count++;
+  if (filters.age[0] > 0 || filters.age[1] < ageMax.value) count++;
+  if (filters.price[0] > 0 || filters.price[1] < priceMax.value) count++;
+  return count;
+});
 
 const numberFormatter = new Intl.NumberFormat("de-DE");
 const priceFormatter = new Intl.NumberFormat("de-DE", { style: "currency", currency: "EUR" });
+const pricePerPieceFormatter = new Intl.NumberFormat("de-DE", {
+  style: "currency",
+  currency: "EUR",
+  minimumFractionDigits: 2,
+  maximumFractionDigits: 3,
+});
 
 const formatNumber = (value: number) => numberFormatter.format(value);
 const formatPrice = (value: number) => priceFormatter.format(value);
+const formatPricePerPiece = (value: number | undefined) =>
+  value === undefined ? "–" : pricePerPieceFormatter.format(value);
+
+const pricePerPiece = (set: SetOverview) => (set.price > 0 ? set.price / set.pieces : undefined);
 
 const ageLabel = (set: SetOverview) => {
   const age = ageOf(set);
@@ -193,7 +241,18 @@ const resetFilters = () => {
   filters.pieces = [0, piecesMax.value];
   filters.age = [0, ageMax.value];
   filters.price = [0, priceMax.value];
-  sortKey.value = "name-asc";
+};
+
+const compareByPricePerPiece = (a: SetOverview, b: SetOverview, direction: "asc" | "desc"): number => {
+  const valueA = pricePerPiece(a);
+  const valueB = pricePerPiece(b);
+
+  if (valueA === undefined && valueB === undefined) return a.name.localeCompare(b.name);
+  if (valueA === undefined) return 1;
+  if (valueB === undefined) return -1;
+
+  const difference = direction === "asc" ? valueA - valueB : valueB - valueA;
+  return difference || a.name.localeCompare(b.name);
 };
 
 const sortSets = (a: SetOverview, b: SetOverview): number => {
@@ -210,6 +269,10 @@ const sortSets = (a: SetOverview, b: SetOverview): number => {
       return b.price - a.price || a.name.localeCompare(b.name);
     case "price-asc":
       return a.price - b.price || a.name.localeCompare(b.name);
+    case "price-per-piece-asc":
+      return compareByPricePerPiece(a, b, "asc");
+    case "price-per-piece-desc":
+      return compareByPricePerPiece(a, b, "desc");
     default:
       return a.name.localeCompare(b.name);
   }
