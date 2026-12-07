@@ -1,50 +1,80 @@
 <template>
-    <div class="position-absolute top-0 left-0 rounded-lg pa-3 cursor-progress">
-        <v-expansion-panels variant="accordion">
-            <v-expansion-panel title="Statistics" class="elevation-4">
-                <v-expansion-panel-text>
-                    Here are some statistics about my Lego sets and parts:
-                    <v-divider class="mb-3" thickness="4" />
-                    <div class="mb-2">Unique Sets: {{ statistics.uniqueSets }}</div>
-                    <div class="mb-2">Total Sets: {{ statistics.totalSets }}</div>
-                    <v-divider class="mb-3" thickness="4" />
-                    <div class="mb-2">Non-Model Parts: {{ statistics.nonModelParts }}</div>
-                    <div class="mb-2">Non-Lego Parts: {{ statistics.nonLegoParts }}</div>
-                    <v-divider class="mb-3" thickness="4" />
-                    <div class="mb-2">Total Database Parts: {{ statistics.totalDatabaseParts }}</div>
-                    <div class="mb-2">Total Parts: {{ statistics.totalParts }}</div>
-                   <div class="mb-2">Total Price: {{ statistics.totalPrice }} EUR</div>
-
-
-                    <v-btn href="https://rebrickable.com/parts/" class="cursor-wait" size="large"
-                        color="rgba(50, 200, 200, 1)" @click="">Search Parts on Rebrickable
-                    </v-btn>
-                </v-expansion-panel-text>
-            </v-expansion-panel>
-        </v-expansion-panels>
+  <div>
+    <div class="text-body-2 text-medium-emphasis mb-3">
+      Here are some statistics about my Lego sets and parts:
     </div>
+
+    <div class="d-flex justify-space-between mb-1">
+      <span>Unique Sets</span>
+      <span>{{ formatNumber(statistics.uniqueSets) }}</span>
+    </div>
+    <div class="d-flex justify-space-between mb-1">
+      <span>Total Sets</span>
+      <span>{{ formatNumber(statistics.totalSets) }}</span>
+    </div>
+
+    <v-divider class="my-3" />
+
+    <div class="d-flex justify-space-between mb-1">
+      <span>Non-Model Parts</span>
+      <span>{{ formatNumber(statistics.nonModelParts) }}</span>
+    </div>
+    <div class="d-flex justify-space-between mb-1">
+      <span>Non-Lego Parts</span>
+      <span>{{ formatNumber(statistics.nonLegoParts) }}</span>
+    </div>
+
+    <v-divider class="my-3" />
+
+    <div class="d-flex justify-space-between mb-1">
+      <span>Total Database Parts</span>
+      <span>{{ formatNumber(statistics.totalDatabaseParts) }}</span>
+    </div>
+    <div class="d-flex justify-space-between mb-1">
+      <span>Total Parts</span>
+      <span>{{ formatNumber(statistics.totalParts) }}</span>
+    </div>
+    <div class="d-flex justify-space-between">
+      <span>Total Price</span>
+      <span>{{ formatPrice(statistics.totalPrice) }}</span>
+    </div>
+
+    <v-btn
+      href="https://rebrickable.com/parts/"
+      target="_blank"
+      rel="noopener"
+      class="mt-4"
+      size="small"
+      variant="tonal"
+      block
+    >
+      Search Parts on Rebrickable
+    </v-btn>
+  </div>
 </template>
 
 <script setup lang="ts">
-import { ref, onMounted } from 'vue';
+import { onMounted, ref } from "vue";
 
-// Reactive variable to store the statistics
 const statistics = ref({
-    uniqueSets: 0,
-    totalSets: 0,
-    nonModelParts: 0,
-    nonLegoParts: 0,
-    totalDatabaseParts: 0,
-    totalLegoParts: 0,
-    totalParts: 0,
-    totalPrice: 0,
+  uniqueSets: 0,
+  totalSets: 0,
+  nonModelParts: 0,
+  nonLegoParts: 0,
+  totalDatabaseParts: 0,
+  totalLegoParts: 0,
+  totalParts: 0,
+  totalPrice: 0,
 });
 
+const numberFormatter = new Intl.NumberFormat("de-DE");
+const priceFormatter = new Intl.NumberFormat("de-DE", { style: "currency", currency: "EUR" });
 
-// Load the JSON file when the component is mounted
+const formatNumber = (value: number) => numberFormatter.format(value);
+const formatPrice = (value: number) => priceFormatter.format(value);
+
 onMounted(async () => {
-    const response = await fetch('database/statistics.json'); // Relative to the public folder
-    statistics.value = await response.json();
+  const response = await fetch("database/statistics.json");
+  statistics.value = await response.json();
 });
-
 </script>

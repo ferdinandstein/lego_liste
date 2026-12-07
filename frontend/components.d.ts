@@ -14,6 +14,7 @@ declare module 'vue' {
     SearchBrick: typeof import('./src/components/SearchBrick.vue')['default']
     SearchResultView: typeof import('./src/components/SearchResultView.vue')['default']
     SetsOverview: typeof import('./src/components/SetsOverview.vue')['default']
+    SiteMenu: typeof import('./src/components/SiteMenu.vue')['default']
     Statistics: typeof import('./src/components/Statistics.vue')['default']
     Website: typeof import('./src/components/Website.vue')['default']
   }
