@@ -12,6 +12,7 @@ from file_handling import (
     get_database_part_info_filepath,
     get_database_statistics_filepath,
     get_database_prices_filepath,
+    get_database_sets_filepath,
 )
 from set_list import set_list
 
@@ -90,6 +91,38 @@ def load_set_price(short_id):
     with open(prices_filepath, "r", encoding="utf-8") as prices_file:
         prices_data = json.load(prices_file)
     return prices_data.get(short_id, {}).get("price", 0.0)
+
+
+def write_sets_overview():
+    sets = []
+
+    for lego_set in set_list:
+        short_id = lego_set["id"]
+        with open(get_database_set_info_filepath(short_id), "r", encoding="utf-8") as set_info_file:
+            set_info = json.load(set_info_file)
+
+        pieces = sum(
+            part_color["quantity"]
+            for part_colors in set_info["parts"].values()
+            for part_color in part_colors
+        )
+
+        sets.append(
+            {
+                "id": short_id,
+                "name": set_info["name"],
+                "year": set_info["year"],
+                "quantity": set_info["quantity"],
+                "pieces": pieces,
+                "price": load_set_price(get_set_id(short_id)),
+                "imageUrl": set_info["imageUrl"],
+            }
+        )
+
+    sets.sort(key=lambda lego_set: lego_set["id"])
+
+    with open(get_database_sets_filepath(), "w", encoding="utf-8") as sets_file:
+        json.dump(sets, sets_file, indent=None, separators=(",", ":"))
 
 
 def write_parts_info():
@@ -172,6 +205,7 @@ def write_statistics():
 
 def main():
     write_set_info_for_all_sets()
+    write_sets_overview()
     write_colors_info()
     write_parts_info()
     write_statistics()

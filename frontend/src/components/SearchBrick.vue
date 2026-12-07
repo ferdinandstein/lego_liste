@@ -2,7 +2,7 @@
     <v-row class="cursor-default">
         <v-col cols="12">
             <v-text-field v-model="search" class="mb-4" label="Search for a brick by part number"
-                placeholder="Enter a part number like 3001/78c02" required prepend-inner-icon="mdi-magnify" single-line
+                placeholder="Enter a part number like 3001/78c02" required :prepend-inner-icon="mdiMagnify" single-line
                 :disabled="isLoading">
             </v-text-field>
 
@@ -18,6 +18,7 @@
 <script setup lang="ts">
 import type { Part } from "@/model/Part";
 import { useSearchBrick } from "@/service/SearchService";
+import { mdiMagnify } from "@mdi/js";
 import { defineEmits, ref } from "vue";
 
 const search = ref<string>("");
@@ -26,7 +27,7 @@ const { isLoading, partNotFound, searchCounter, searchBrick } = useSearchBrick()
 const emit = defineEmits<(event: "part-loaded", part: Part | undefined) => void>();
 
 const searchBrickClicked = async () => {
-    const part = await searchBrick(search.value);
-    emit("part-loaded", part);
+  const part = await searchBrick(search.value);
+  emit("part-loaded", part);
 };
 </script>

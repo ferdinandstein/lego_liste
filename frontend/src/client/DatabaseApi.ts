@@ -1,6 +1,7 @@
 import type { Color } from "@/model/Color";
 import type { Part } from "@/model/Part";
 import type { SetInfo } from "@/model/SetInfo";
+import type { SetOverview } from "@/model/SetOverview";
 import axios from "axios";
 import { onMounted, ref } from "vue";
 
@@ -54,5 +55,21 @@ export const useSetInfos = () => {
 
   return {
     fetchSetInfo,
+  };
+};
+
+export const useSets = () => {
+  const fetchSets = async (): Promise<SetOverview[]> => {
+    const setsResponse = await axios.get("/lego_liste/database/sets.json");
+
+    if (setsResponse.headers["content-type"]?.includes("application/json")) {
+      return setsResponse.data as SetOverview[];
+    }
+
+    throw new Error("sets overview not found");
+  };
+
+  return {
+    fetchSets,
   };
 };
