@@ -173,6 +173,7 @@ def write_statistics():
     # 117 = 8938-5 Lelebrother Florist Series
     total_parts = 0
     total_price = 0.0
+    other_models = 8  # Non-LEGO models that are not part of the set database
 
     for lego_set in set_list:
         short_id = lego_set["id"]
@@ -184,12 +185,13 @@ def write_statistics():
         total_price += price * lego_set["quantity"]
     total_lego_parts = total_database_parts + nonmodel_parts
     total_parts = total_lego_parts + nonlego_parts
-    unique_sets += 8  # HIER ÄNDERN für nicht Database Modelle
-    total_sets += 8  # HIER ÄNDERN für nicht Database Modelle
 
     statistics = {
-        "uniqueSets": unique_sets,
-        "totalSets": total_sets,
+        "uniqueLegoSets": unique_sets,
+        "totalLegoSets": total_sets,
+        "otherModels": other_models,
+        "uniqueSets": unique_sets + other_models,
+        "totalSets": total_sets + other_models,
         "nonModelParts": nonmodel_parts,
         "nonLegoParts": nonlego_parts,
         "totalDatabaseParts": total_database_parts,

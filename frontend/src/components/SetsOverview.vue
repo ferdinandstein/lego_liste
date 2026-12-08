@@ -7,6 +7,10 @@
           {{ filteredSets.length }} of {{ sets.length }} sets · {{ formatNumber(totalPieces) }} pieces ·
           {{ formatPrice(totalValue) }} total value
         </div>
+        <div v-if="!isLoading && !error" class="text-caption text-medium-emphasis mt-1">
+          Only sets stored in the set database are pictured here. Non-LEGO models are counted in the
+          statistics only.
+        </div>
       </div>
       <v-select
         v-if="!isLoading && !error"

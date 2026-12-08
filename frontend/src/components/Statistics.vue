@@ -5,12 +5,20 @@
     </div>
 
     <div class="d-flex justify-space-between mb-1">
-      <span>Unique Sets</span>
-      <span>{{ formatNumber(statistics.uniqueSets) }}</span>
+      <span>Unique LEGO Sets</span>
+      <span>{{ formatNumber(statistics.uniqueLegoSets) }}</span>
     </div>
     <div class="d-flex justify-space-between mb-1">
-      <span>Total Sets</span>
-      <span>{{ formatNumber(statistics.totalSets) }}</span>
+      <span>Total LEGO Sets</span>
+      <span>{{ formatNumber(statistics.totalLegoSets) }}</span>
+    </div>
+    <div class="d-flex justify-space-between">
+      <span>Other Models</span>
+      <span>{{ formatNumber(statistics.otherModels) }}</span>
+    </div>
+    <div class="text-caption text-medium-emphasis mt-2">
+      All models: {{ formatNumber(statistics.uniqueSets) }} unique /
+      {{ formatNumber(statistics.totalSets) }} total
     </div>
 
     <v-divider class="my-3" />
@@ -57,6 +65,9 @@
 import { onMounted, ref } from "vue";
 
 const statistics = ref({
+  uniqueLegoSets: 0,
+  totalLegoSets: 0,
+  otherModels: 0,
   uniqueSets: 0,
   totalSets: 0,
   nonModelParts: 0,
